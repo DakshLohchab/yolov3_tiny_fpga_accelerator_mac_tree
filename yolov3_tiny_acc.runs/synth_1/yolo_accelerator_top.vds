@@ -1,0 +1,379 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Jul  8 08:36:33 2026
+# Process ID         : 28233
+# Current directory  : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1
+# Command line       : vivado -log yolo_accelerator_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source yolo_accelerator_top.tcl
+# Log file           : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1/yolo_accelerator_top.vds
+# Journal file       : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1/vivado.jou
+# Running On         : localhost.localdomain
+# Platform           : rhel
+# Operating System   : Red Hat Enterprise Linux 10.2 (Coughlan)"
+RELEASE_TYPE=stable
+# Processor Detail   : AMD Athlon Silver 3050U with Radeon Graphics
+# CPU Frequency      : 2362.416 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 2
+# Host memory        : 5819 MB
+# Swap memory        : 6224 MB
+# Total Virtual      : 12043 MB
+# Available Virtual  : 4367 MB
+#-----------------------------------------------------------
+source yolo_accelerator_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:14 ; elapsed = 00:00:12 . Memory (MB): peak = 1795.508 ; gain = 124.055 ; free physical = 125 ; free virtual = 4074
+Command: synth_design -top yolo_accelerator_top -part xc7z020clg400-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 28326
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:08 ; elapsed = 00:00:14 . Memory (MB): peak = 2263.148 ; gain = 467.641 ; free physical = 111 ; free virtual = 3610
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'yolo_accelerator_top' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/yolo_accelerator_top.v:2]
+INFO: [Synth 8-6157] synthesizing module 'filter_fetch_unit' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/filter_fetch_unit.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ND bound to: 16 - type: integer 
+	Parameter NF bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'filter_fetch_unit' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/filter_fetch_unit.v:2]
+INFO: [Synth 8-6157] synthesizing module 'feature_map_read_unit' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/feature _map_read_unit.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ND bound to: 16 - type: integer 
+	Parameter XPAR bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'feature_map_read_unit' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/feature _map_read_unit.v:2]
+INFO: [Synth 8-6157] synthesizing module 'systolic_array' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/systolic_array.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ACC_WIDTH bound to: 24 - type: integer 
+	Parameter ND bound to: 16 - type: integer 
+	Parameter XPAR bound to: 3 - type: integer 
+	Parameter NF bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'processing_element' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/processing_element.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ACC_WIDTH bound to: 24 - type: integer 
+	Parameter ND bound to: 16 - type: integer 
+	Parameter XPAR bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipelined_mac_tree_16' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/pipelined_mac_tree_16.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ACC_WIDTH bound to: 24 - type: integer 
+	Parameter ND bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipelined_mac_tree_16' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/pipelined_mac_tree_16.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'processing_element' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/processing_element.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'systolic_array' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/systolic_array.v:2]
+INFO: [Synth 8-6157] synthesizing module 'yolo_activation_block' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/yolo_activation_block.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ACC_WIDTH bound to: 24 - type: integer 
+	Parameter NF bound to: 16 - type: integer 
+	Parameter XPAR bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leaky_relu_quantizer' [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/leaky_relu_quantizer.v:2]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter ACC_WIDTH bound to: 24 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'leaky_relu_quantizer' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/leaky_relu_quantizer.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'yolo_activation_block' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/yolo_activation_block.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'yolo_accelerator_top' (0#1) [/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sources_1/new/yolo_accelerator_top.v:2]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:12 ; elapsed = 00:00:19 . Memory (MB): peak = 2355.117 ; gain = 559.609 ; free physical = 128 ; free virtual = 3588
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:21 . Memory (MB): peak = 2366.992 ; gain = 571.484 ; free physical = 131 ; free virtual = 3591
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:21 . Memory (MB): peak = 2366.992 ; gain = 571.484 ; free physical = 129 ; free virtual = 3590
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:23 . Memory (MB): peak = 2372.930 ; gain = 577.422 ; free physical = 154 ; free virtual = 3598
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   20 Bit       Adders := 48    
+	   2 Input   19 Bit       Adders := 96    
+	   2 Input   18 Bit       Adders := 192   
+	   2 Input   17 Bit       Adders := 384   
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	              384 Bit    Registers := 16    
+	              128 Bit    Registers := 19    
+	               24 Bit    Registers := 48    
+	               19 Bit    Registers := 96    
+	               18 Bit    Registers := 192   
+	               17 Bit    Registers := 384   
+	               16 Bit    Registers := 768   
+	                8 Bit    Registers := 48    
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 17    
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 18    
++---Muxes : 
+	   2 Input   24 Bit        Muxes := 48    
+	   2 Input    8 Bit        Muxes := 96    
+	   2 Input    1 Bit        Muxes := 17    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:36 ; elapsed = 00:00:51 . Memory (MB): peak = 2582.781 ; gain = 787.273 ; free physical = 128 ; free virtual = 3399
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:53 . Memory (MB): peak = 2582.781 ; gain = 787.273 ; free physical = 124 ; free virtual = 3394
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:54 ; elapsed = 00:01:15 . Memory (MB): peak = 2716.117 ; gain = 920.609 ; free physical = 172 ; free virtual = 3282
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:09 ; elapsed = 00:01:34 . Memory (MB): peak = 2824.656 ; gain = 1029.148 ; free physical = 140 ; free virtual = 3210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:10 ; elapsed = 00:01:35 . Memory (MB): peak = 2824.656 ; gain = 1029.148 ; free physical = 140 ; free virtual = 3210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:27 ; elapsed = 00:01:56 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 140 ; free virtual = 3101
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:38 ; elapsed = 00:02:09 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 127 ; free virtual = 3092
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:40 ; elapsed = 00:02:10 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 129 ; free virtual = 3094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:43 ; elapsed = 00:02:14 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 125 ; free virtual = 3090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 | 13536|
+|3     |LUT1   |   722|
+|4     |LUT2   | 31636|
+|5     |LUT3   |  6051|
+|6     |LUT4   | 19393|
+|7     |LUT5   |  6241|
+|8     |LUT6   | 19985|
+|9     |FDCE   | 34813|
+|10    |IBUF   |   260|
+|11    |OBUF   |   385|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------------------------------+-------------------------+-------+
+|      |Instance                         |Module                   |Cells  |
++------+---------------------------------+-------------------------+-------+
+|1     |top                              |                         | 133023|
+|2     |  act_inst                       |yolo_activation_block    |    384|
+|3     |    \genblk1[0].lr_inst          |leaky_relu_quantizer     |      8|
+|4     |    \genblk1[10].lr_inst         |leaky_relu_quantizer_62  |      8|
+|5     |    \genblk1[11].lr_inst         |leaky_relu_quantizer_63  |      8|
+|6     |    \genblk1[12].lr_inst         |leaky_relu_quantizer_64  |      8|
+|7     |    \genblk1[13].lr_inst         |leaky_relu_quantizer_65  |      8|
+|8     |    \genblk1[14].lr_inst         |leaky_relu_quantizer_66  |      8|
+|9     |    \genblk1[15].lr_inst         |leaky_relu_quantizer_67  |      8|
+|10    |    \genblk1[16].lr_inst         |leaky_relu_quantizer_68  |      8|
+|11    |    \genblk1[17].lr_inst         |leaky_relu_quantizer_69  |      8|
+|12    |    \genblk1[18].lr_inst         |leaky_relu_quantizer_70  |      8|
+|13    |    \genblk1[19].lr_inst         |leaky_relu_quantizer_71  |      8|
+|14    |    \genblk1[1].lr_inst          |leaky_relu_quantizer_72  |      8|
+|15    |    \genblk1[20].lr_inst         |leaky_relu_quantizer_73  |      8|
+|16    |    \genblk1[21].lr_inst         |leaky_relu_quantizer_74  |      8|
+|17    |    \genblk1[22].lr_inst         |leaky_relu_quantizer_75  |      8|
+|18    |    \genblk1[23].lr_inst         |leaky_relu_quantizer_76  |      8|
+|19    |    \genblk1[24].lr_inst         |leaky_relu_quantizer_77  |      8|
+|20    |    \genblk1[25].lr_inst         |leaky_relu_quantizer_78  |      8|
+|21    |    \genblk1[26].lr_inst         |leaky_relu_quantizer_79  |      8|
+|22    |    \genblk1[27].lr_inst         |leaky_relu_quantizer_80  |      8|
+|23    |    \genblk1[28].lr_inst         |leaky_relu_quantizer_81  |      8|
+|24    |    \genblk1[29].lr_inst         |leaky_relu_quantizer_82  |      8|
+|25    |    \genblk1[2].lr_inst          |leaky_relu_quantizer_83  |      8|
+|26    |    \genblk1[30].lr_inst         |leaky_relu_quantizer_84  |      8|
+|27    |    \genblk1[31].lr_inst         |leaky_relu_quantizer_85  |      8|
+|28    |    \genblk1[32].lr_inst         |leaky_relu_quantizer_86  |      8|
+|29    |    \genblk1[33].lr_inst         |leaky_relu_quantizer_87  |      8|
+|30    |    \genblk1[34].lr_inst         |leaky_relu_quantizer_88  |      8|
+|31    |    \genblk1[35].lr_inst         |leaky_relu_quantizer_89  |      8|
+|32    |    \genblk1[36].lr_inst         |leaky_relu_quantizer_90  |      8|
+|33    |    \genblk1[37].lr_inst         |leaky_relu_quantizer_91  |      8|
+|34    |    \genblk1[38].lr_inst         |leaky_relu_quantizer_92  |      8|
+|35    |    \genblk1[39].lr_inst         |leaky_relu_quantizer_93  |      8|
+|36    |    \genblk1[3].lr_inst          |leaky_relu_quantizer_94  |      8|
+|37    |    \genblk1[40].lr_inst         |leaky_relu_quantizer_95  |      8|
+|38    |    \genblk1[41].lr_inst         |leaky_relu_quantizer_96  |      8|
+|39    |    \genblk1[42].lr_inst         |leaky_relu_quantizer_97  |      8|
+|40    |    \genblk1[43].lr_inst         |leaky_relu_quantizer_98  |      8|
+|41    |    \genblk1[44].lr_inst         |leaky_relu_quantizer_99  |      8|
+|42    |    \genblk1[45].lr_inst         |leaky_relu_quantizer_100 |      8|
+|43    |    \genblk1[46].lr_inst         |leaky_relu_quantizer_101 |      8|
+|44    |    \genblk1[47].lr_inst         |leaky_relu_quantizer_102 |      8|
+|45    |    \genblk1[4].lr_inst          |leaky_relu_quantizer_103 |      8|
+|46    |    \genblk1[5].lr_inst          |leaky_relu_quantizer_104 |      8|
+|47    |    \genblk1[6].lr_inst          |leaky_relu_quantizer_105 |      8|
+|48    |    \genblk1[7].lr_inst          |leaky_relu_quantizer_106 |      8|
+|49    |    \genblk1[8].lr_inst          |leaky_relu_quantizer_107 |      8|
+|50    |    \genblk1[9].lr_inst          |leaky_relu_quantizer_108 |      8|
+|51    |  array_inst                     |systolic_array           | 111375|
+|52    |    \pe_array[0].pe_inst         |processing_element       |   7123|
+|53    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_59 |   1562|
+|54    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_60 |   1562|
+|55    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_61 |   1562|
+|56    |    \pe_array[10].pe_inst        |processing_element_0     |   7123|
+|57    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_56 |   1562|
+|58    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_57 |   1562|
+|59    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_58 |   1562|
+|60    |    \pe_array[11].pe_inst        |processing_element_1     |   7123|
+|61    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_53 |   1562|
+|62    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_54 |   1562|
+|63    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_55 |   1562|
+|64    |    \pe_array[12].pe_inst        |processing_element_2     |   7123|
+|65    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_50 |   1562|
+|66    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_51 |   1562|
+|67    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_52 |   1562|
+|68    |    \pe_array[13].pe_inst        |processing_element_3     |   7123|
+|69    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_47 |   1562|
+|70    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_48 |   1562|
+|71    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_49 |   1562|
+|72    |    \pe_array[14].pe_inst        |processing_element_4     |   7123|
+|73    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_44 |   1562|
+|74    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_45 |   1562|
+|75    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_46 |   1562|
+|76    |    \pe_array[15].pe_inst        |processing_element_5     |   4531|
+|77    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_41 |    826|
+|78    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_42 |    826|
+|79    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_43 |    826|
+|80    |    \pe_array[1].pe_inst         |processing_element_6     |   7122|
+|81    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_38 |   1562|
+|82    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_39 |   1562|
+|83    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_40 |   1562|
+|84    |    \pe_array[2].pe_inst         |processing_element_7     |   7123|
+|85    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_35 |   1562|
+|86    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_36 |   1562|
+|87    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_37 |   1562|
+|88    |    \pe_array[3].pe_inst         |processing_element_8     |   7123|
+|89    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_32 |   1562|
+|90    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_33 |   1562|
+|91    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_34 |   1562|
+|92    |    \pe_array[4].pe_inst         |processing_element_9     |   7123|
+|93    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_29 |   1562|
+|94    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_30 |   1562|
+|95    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_31 |   1562|
+|96    |    \pe_array[5].pe_inst         |processing_element_10    |   7123|
+|97    |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_26 |   1562|
+|98    |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_27 |   1562|
+|99    |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_28 |   1562|
+|100   |    \pe_array[6].pe_inst         |processing_element_11    |   7123|
+|101   |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_23 |   1562|
+|102   |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_24 |   1562|
+|103   |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_25 |   1562|
+|104   |    \pe_array[7].pe_inst         |processing_element_12    |   7123|
+|105   |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_20 |   1562|
+|106   |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_21 |   1562|
+|107   |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_22 |   1562|
+|108   |    \pe_array[8].pe_inst         |processing_element_13    |   7123|
+|109   |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16_17 |   1562|
+|110   |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_18 |   1562|
+|111   |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_19 |   1562|
+|112   |    \pe_array[9].pe_inst         |processing_element_14    |   7123|
+|113   |      \genblk1[0].mac_tree_inst  |pipelined_mac_tree_16    |   1562|
+|114   |      \genblk1[1].mac_tree_inst  |pipelined_mac_tree_16_15 |   1562|
+|115   |      \genblk1[2].mac_tree_inst  |pipelined_mac_tree_16_16 |   1562|
+|116   |  ffu_inst                       |filter_fetch_unit        |  15133|
+|117   |  fru_inst                       |feature_map_read_unit    |   2599|
++------+---------------------------------+-------------------------+-------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:43 ; elapsed = 00:02:15 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 126 ; free virtual = 3092
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:43 ; elapsed = 00:02:15 . Memory (MB): peak = 2964.398 ; gain = 1168.891 ; free physical = 126 ; free virtual = 3092
+Synthesis Optimization Complete : Time (s): cpu = 00:01:43 ; elapsed = 00:02:15 . Memory (MB): peak = 2964.406 ; gain = 1168.891 ; free physical = 125 ; free virtual = 3091
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3231.602 ; gain = 0.000 ; free physical = 124 ; free virtual = 3048
+INFO: [Netlist 29-17] Analyzing 13536 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3360.398 ; gain = 0.000 ; free physical = 133 ; free virtual = 2918
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 8e4151b2
+INFO: [Common 17-83] Releasing license: Synthesis
+28 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:57 ; elapsed = 00:03:41 . Memory (MB): peak = 3360.434 ; gain = 1564.926 ; free physical = 134 ; free virtual = 2920
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2406.303; main = 2406.303; forked = 350.415
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4598.309; main = 3360.402; forked = 1633.906
+Write ShapeDB Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3376.406 ; gain = 0.000 ; free physical = 133 ; free virtual = 2934
+INFO: [Common 17-1381] The checkpoint '/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1/yolo_accelerator_top.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:18 ; elapsed = 00:00:17 . Memory (MB): peak = 3376.406 ; gain = 15.973 ; free physical = 485 ; free virtual = 2958
+INFO: [Vivado 12-24828] Executing command : report_utilization -file yolo_accelerator_top_utilization_synth.rpt -pb yolo_accelerator_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Jul  8 08:40:59 2026...

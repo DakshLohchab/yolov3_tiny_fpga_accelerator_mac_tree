@@ -1,4 +1,4 @@
-Running: xsim.dir/yolo_accelerator_top_tb_behav/xsimk -simmode gui -wdb yolo_accelerator_top_tb_behav.wdb -simrunnum 0 -socket 54793
+Running: xsim.dir/yolo_accelerator_top_tb_behav/xsimk -simmode gui -wdb yolo_accelerator_top_tb_behav.wdb -simrunnum 0 -socket 47219
 Design successfully loaded
-Design Loading Memory Usage: 418152 KB (Peak: 418152 KB)
-Design Loading CPU Usage: 1950 ms
+Design Loading Memory Usage: 418160 KB (Peak: 418160 KB)
+Design Loading CPU Usage: 1940 ms

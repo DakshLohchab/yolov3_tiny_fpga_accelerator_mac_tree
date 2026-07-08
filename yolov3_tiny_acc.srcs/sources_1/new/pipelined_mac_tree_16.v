@@ -6,7 +6,7 @@ module pipelined_mac_tree_16#(
     )(
     input clk,rst_n,
     input [(ND*DATA_WIDTH)-1:0] weight_bus,activation_bus,
-    output reg [ACC_WIDTH-1:0] partial_sum    
+    output reg signed [ACC_WIDTH-1:0] partial_sum    
     );
     // Internal arrays to unpack the flattened buses for easy reading
     wire signed [DATA_WIDTH-1:0] w [0:ND-1];
@@ -18,10 +18,10 @@ module pipelined_mac_tree_16#(
             assign a[i] = activation_bus[((i+1)*DATA_WIDTH)-1:i*DATA_WIDTH];
         end
     endgenerate
-    reg [15:0] m [0:15];
-    reg [16:0] add_lvl1[0:7];
-    reg [17:0] add_lvl2[0:3];
-    reg [18:0] add_lvl3[0:1];
+    reg signed [15:0] m [0:15];
+    reg signed [16:0] add_lvl1[0:7];
+    reg signed [17:0] add_lvl2[0:3];
+    reg signed [18:0] add_lvl3[0:1];
     
     integer j;
     always @(posedge clk or negedge rst_n)begin
@@ -42,7 +42,7 @@ module pipelined_mac_tree_16#(
                 add_lvl2[j]<=add_lvl1[2*j]+add_lvl1[2*j+1];
             end
             for (j=0;j<2;j=j+1)begin 
-                add_lvl3[j]<=add_lvl2[2*j]+add_lvl1[2*j+1];
+                add_lvl3[j]<=add_lvl2[2*j]+add_lvl2[2*j+1];
             end
             partial_sum<=add_lvl3[0]+add_lvl3[1];     
             end        

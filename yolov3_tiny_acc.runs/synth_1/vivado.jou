@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Jul  8 08:36:33 2026
+# Process ID         : 28233
+# Current directory  : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1
+# Command line       : vivado -log yolo_accelerator_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source yolo_accelerator_top.tcl
+# Log file           : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1/yolo_accelerator_top.vds
+# Journal file       : /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.runs/synth_1/vivado.jou
+# Running On         : localhost.localdomain
+# Platform           : rhel
+# Operating System   : Red Hat Enterprise Linux 10.2 (Coughlan)"
+RELEASE_TYPE=stable
+# Processor Detail   : AMD Athlon Silver 3050U with Radeon Graphics
+# CPU Frequency      : 2362.416 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 2
+# Host memory        : 5819 MB
+# Swap memory        : 6224 MB
+# Total Virtual      : 12043 MB
+# Available Virtual  : 4367 MB
+#-----------------------------------------------------------
+source yolo_accelerator_top.tcl -notrace
