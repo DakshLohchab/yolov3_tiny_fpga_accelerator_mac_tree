@@ -97,8 +97,6 @@ proc step_failed { step } {
 OPTRACE "impl_1" END { }
 }
 
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
 
 OPTRACE "impl_1" START { ROLLUP_1 }
 OPTRACE "Phase: Init Design" START { ROLLUP_AUTO }
@@ -106,14 +104,16 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
-  set_param synth.incrementalSynthesisCache ./.Xil/Vivado-4623-localhost.localdomain/incrSyn
-  set_param checkpoint.writeSynthRtdsInDcp 1
+  set_param power.BramSDPPropagationFix 1
+  set_param power.enableLutRouteBelPower 1
+  set_param power.enableCarry8RouteBelPower 1
+  set_param power.enableUnconnectedCarry8PinPower 1
+  set_param physdb.placeDBImplUsesPlaceStorage 0
   set_param general.usePosixSpawnForFork 1
   set_param runs.launchOptions { -jobs 1  }
 OPTRACE "create in-memory project" START { }
-  create_project -in_memory -part xc7z020clg400-1
-  set_property board_part_repo_paths {/home/dlohchab/.Xilinx/Vivado/2025.2/xhub/board_store/xilinx_board_store} [current_project]
-  set_property board_part tul.com.tw:pynq-z2:part0:1.0 [current_project]
+  create_project -in_memory -part xczu7ev-ffvc1156-2-e
+  set_property board_part xilinx.com:zcu104:part0:1.1 [current_project]
   set_property design_mode GateLvl [current_fileset]
   set_param project.singleFileAddWarning.threshold 0
 OPTRACE "create in-memory project" END { }
@@ -131,7 +131,7 @@ OPTRACE "read constraints: implementation_pre" START { }
 OPTRACE "read constraints: implementation_pre" END { }
 OPTRACE "add files" END { }
 OPTRACE "link_design" START { }
-  link_design -top yolo_accelerator_top -part xc7z020clg400-1 
+  link_design -top yolo_accelerator_top -part xczu7ev-ffvc1156-2-e 
 OPTRACE "link_design" END { }
 OPTRACE "gray box cells" START { }
 OPTRACE "gray box cells" END { }

@@ -18,7 +18,7 @@ module pipelined_mac_tree_16#(
             assign a[i] = activation_bus[((i+1)*DATA_WIDTH)-1:i*DATA_WIDTH];
         end
     endgenerate
-    reg signed [15:0] m [0:15];
+    (* use_dsp = "yes" *) reg signed [15:0] m [0:15];
     reg signed [16:0] add_lvl1[0:7];
     reg signed [17:0] add_lvl2[0:3];
     reg signed [18:0] add_lvl3[0:1];

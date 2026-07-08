@@ -2,3 +2,6 @@ Running: xsim.dir/yolo_accelerator_top_tb_behav/xsimk -simmode gui -wdb yolo_acc
 Design successfully loaded
 Design Loading Memory Usage: 418160 KB (Peak: 418160 KB)
 Design Loading CPU Usage: 1940 ms
+Simulation completed
+Simulation Memory Usage: 500344 KB (Peak: 557428 KB)
+Simulation CPU Usage: 1960 ms

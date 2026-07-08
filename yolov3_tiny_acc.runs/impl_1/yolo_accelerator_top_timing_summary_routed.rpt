@@ -1,0 +1,633 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Wed Jul  8 22:11:54 2026
+| Host              : localhost.localdomain running 64-bit Red Hat Enterprise Linux 10.2 (Coughlan)"
+RELEASE_TYPE=stable
+| Command           : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file yolo_accelerator_top_timing_summary_routed.rpt -pb yolo_accelerator_top_timing_summary_routed.pb -rpx yolo_accelerator_top_timing_summary_routed.rpx -warn_on_violation
+| Design            : yolo_accelerator_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity          Description                  Violations  
+---------  ----------------  ---------------------------  ----------  
+TIMING-17  Critical Warning  Non-clocked sequential cell  1000        
+DPIR-2     Warning           Asynchronous driver check    36864       
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (24061)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (85122)
+5. checking no_input_delay (259)
+6. checking no_output_delay (385)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (24061)
+----------------------------
+ There are 24061 register/latch pins with no clock driven by root clock pin: clk (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (85122)
+----------------------------------------------------
+ There are 85122 pins that are not constrained for maximum delay. (HIGH)
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (259)
+--------------------------------
+ There are 259 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (385)
+---------------------------------
+ There are 385 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+        inf        0.000                      0                25350          inf        0.000                      0                25350           NA           NA                      NA                    NA  
+
+
+There are no user specified timing constraints.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay         25350 Endpoints
+Min Delay         25350 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][78]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.212ns  (logic 0.265ns (6.292%)  route 3.947ns (93.708%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.529     4.212    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X45Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][78]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][77]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.211ns  (logic 0.265ns (6.293%)  route 3.946ns (93.707%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.528     4.211    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X45Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][77]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][70]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.148ns  (logic 0.265ns (6.388%)  route 3.883ns (93.612%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.465     4.148    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X44Y297        FDCE                                         r  ffu_inst/weight_buffer_reg[14][70]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][68]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.112ns  (logic 0.265ns (6.444%)  route 3.847ns (93.556%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.429     4.112    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X45Y296        FDCE                                         r  ffu_inst/weight_buffer_reg[14][68]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][72]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.088ns  (logic 0.265ns (6.482%)  route 3.823ns (93.518%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.405     4.088    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][72]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][73]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.088ns  (logic 0.265ns (6.482%)  route 3.823ns (93.518%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.405     4.088    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][73]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][74]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.088ns  (logic 0.265ns (6.482%)  route 3.823ns (93.518%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.405     4.088    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][74]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][75]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.088ns  (logic 0.265ns (6.482%)  route 3.823ns (93.518%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.405     4.088    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y295        FDCE                                         r  ffu_inst/weight_buffer_reg[14][75]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][71]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.063ns  (logic 0.265ns (6.522%)  route 3.798ns (93.478%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.380     4.063    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y297        FDCE                                         r  ffu_inst/weight_buffer_reg[14][71]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 ffu_inst/ffu_valid_reg/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            ffu_inst/weight_buffer_reg[14][65]/CE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.043ns  (logic 0.265ns (6.555%)  route 3.778ns (93.445%))
+  Logic Levels:           3  (FDCE=1 LUT2=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y185        FDCE                         0.000     0.000 r  ffu_inst/ffu_valid_reg/C
+    SLICE_X75Y185        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.080     0.080 f  ffu_inst/ffu_valid_reg/Q
+                         net (fo=2, routed)           0.136     0.216    ffu_inst/ffu_valid
+    SLICE_X75Y185        LUT2 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.097     0.313 r  ffu_inst/ffu_valid_i_1/O
+                         net (fo=18, routed)          0.282     0.595    ffu_inst/load_counter1
+    SLICE_X77Y191        LUT6 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.088     0.683 r  ffu_inst/weight_buffer[14][127]_i_1/O
+                         net (fo=128, routed)         3.360     4.043    ffu_inst/weight_buffer[14][127]_i_1_n_0
+    SLICE_X48Y296        FDCE                                         r  ffu_inst/weight_buffer_reg[14][65]/CE
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][0]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X69Y84         FDCE                                         r  fru_inst/shift_reg_reg[0][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][100]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X76Y87         FDCE                                         r  fru_inst/shift_reg_reg[0][100]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][101]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X78Y82         FDCE                                         r  fru_inst/shift_reg_reg[0][101]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][102]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X78Y82         FDCE                                         r  fru_inst/shift_reg_reg[0][102]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][103]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X76Y84         FDCE                                         r  fru_inst/shift_reg_reg[0][103]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][104]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X78Y78         FDCE                                         r  fru_inst/shift_reg_reg[0][104]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][105]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X78Y78         FDCE                                         r  fru_inst/shift_reg_reg[0][105]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][106]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X76Y78         FDCE                                         r  fru_inst/shift_reg_reg[0][106]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][107]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X76Y75         FDCE                                         r  fru_inst/shift_reg_reg[0][107]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 axi_valid
+                            (input port)
+  Destination:            fru_inst/shift_reg_reg[0][108]/CE
+  Path Group:             (none)
+  Path Type:              Min at Slow Process Corner
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  axi_valid (IN)
+                         net (fo=385, unset)          0.000     0.000    fru_inst/axi_valid
+    SLICE_X78Y82         FDCE                                         r  fru_inst/shift_reg_reg[0][108]/CE
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+

@@ -1,0 +1,280 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date             : Wed Jul  8 22:12:16 2026
+| Host             : localhost.localdomain running 64-bit Red Hat Enterprise Linux 10.2 (Coughlan)"
+RELEASE_TYPE=stable
+| Command          : report_power -file yolo_accelerator_top_power_routed.rpt -pb yolo_accelerator_top_power_summary_routed.pb -rpx yolo_accelerator_top_power_routed.rpx
+| Design           : yolo_accelerator_top
+| Device           : xczu7ev-ffvc1156-2-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+-----------------------------------+
+| Total On-Chip Power (W)  | 319.052 (Junction temp exceeded!) |
+| Design Power Budget (W)  | Unspecified*                      |
+| Power Budget Margin (W)  | NA                                |
+| Dynamic (W)              | 314.242                           |
+| Device Static (W)        | 4.809                             |
+| Effective TJA (C/W)      | 1.0                               |
+| Max Ambient (C)          | 0.0                               |
+| Junction Temperature (C) | 125.0                             |
+| Confidence Level         | Low                               |
+| Setting File             | ---                               |
+| Simulation Activity File | ---                               |
+| Design Nets Matched      | NA                                |
++--------------------------+-----------------------------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++----------------+-----------+----------+-----------+-----------------+
+| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
++----------------+-----------+----------+-----------+-----------------+
+| CLB Logic      |   163.911 |    49100 |       --- |             --- |
+|   LUT as Logic |   131.204 |    15049 |    230400 |            6.53 |
+|   Register     |    18.847 |    23293 |    460800 |            5.05 |
+|   CARRY8       |    13.861 |     2592 |     28800 |            9.00 |
+|   Others       |     0.000 |      244 |       --- |             --- |
+| Signals        |   141.692 |    37040 |       --- |             --- |
+| DSPs           |     8.639 |      768 |      1728 |           44.44 |
+| Static Power   |     4.809 |          |           |                 |
+| Total          |   319.052 |          |           |                 |
++----------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint           |       0.850 |   373.612 |     369.697 |      3.915 |       NA    | Unspecified | NA         |
+| Vccint_io        |       0.850 |     0.235 |       0.000 |      0.235 |       NA    | Unspecified | NA         |
+| Vccbram          |       0.850 |     0.051 |       0.000 |      0.051 |       NA    | Unspecified | NA         |
+| Vccaux           |       1.800 |     0.351 |       0.000 |      0.351 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.056 |       0.000 |      0.056 |       NA    | Unspecified | NA         |
+| Vcco33           |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15           |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135          |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12           |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10           |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc           |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP      |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTLP      |       0.850 |     0.089 |       0.000 |      0.089 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVCC     |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP_DDR  |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSPLL        |       1.200 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVTT     |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSDDR_504   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSAUX        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VCC_PSBATT       |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSDDR_PLL    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO0_500   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO1_501   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO2_502   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO3_503   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSADC        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VCCINT_VCU       |       0.900 |     0.452 |       0.000 |      0.452 |       NA    | Unspecified | NA         |
+| VMGTAVCC (GTH)   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTAVTT (GTH)   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTVCCAUX (GTH) |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+* The Vccint supply current exceeds the maximum limit of the selected package.  See the PCB design user guide for limit values.
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                             |
++-----------------------------+------------+------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                                    |
+| Clock nodes activity        | Low        | User specified less than 75% of clocks         | Provide missing clock activity with a constraint file, simulation results or by editing the "By Clock Domain" view |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                                    |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views         |
+| Device models               | High       | Device models are Production                   |                                                                                                                    |
+|                             |            |                                                |                                                                                                                    |
+| Overall confidence level    | Low        |                                                |                                                                                                                    |
++-----------------------------+------------+------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 1.0                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 1.5                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-------+--------+-----------------+
+| Clock | Domain | Constraint (ns) |
++-------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++--------------------------------+-----------+
+| Name                           | Power (W) |
++--------------------------------+-----------+
+| yolo_accelerator_top           |   314.242 |
+|   act_inst                     |     0.479 |
+|     genblk1[0].lr_inst         |     0.010 |
+|     genblk1[10].lr_inst        |     0.010 |
+|     genblk1[11].lr_inst        |     0.010 |
+|     genblk1[12].lr_inst        |     0.010 |
+|     genblk1[13].lr_inst        |     0.010 |
+|     genblk1[14].lr_inst        |     0.010 |
+|     genblk1[15].lr_inst        |     0.010 |
+|     genblk1[16].lr_inst        |     0.010 |
+|     genblk1[17].lr_inst        |     0.010 |
+|     genblk1[18].lr_inst        |     0.010 |
+|     genblk1[19].lr_inst        |     0.010 |
+|     genblk1[1].lr_inst         |     0.010 |
+|     genblk1[20].lr_inst        |     0.010 |
+|     genblk1[21].lr_inst        |     0.010 |
+|     genblk1[22].lr_inst        |     0.010 |
+|     genblk1[23].lr_inst        |     0.010 |
+|     genblk1[24].lr_inst        |     0.010 |
+|     genblk1[25].lr_inst        |     0.010 |
+|     genblk1[26].lr_inst        |     0.010 |
+|     genblk1[27].lr_inst        |     0.010 |
+|     genblk1[28].lr_inst        |     0.010 |
+|     genblk1[29].lr_inst        |     0.010 |
+|     genblk1[2].lr_inst         |     0.010 |
+|     genblk1[30].lr_inst        |     0.010 |
+|     genblk1[31].lr_inst        |     0.010 |
+|     genblk1[32].lr_inst        |     0.010 |
+|     genblk1[33].lr_inst        |     0.010 |
+|     genblk1[34].lr_inst        |     0.010 |
+|     genblk1[35].lr_inst        |     0.010 |
+|     genblk1[36].lr_inst        |     0.010 |
+|     genblk1[37].lr_inst        |     0.010 |
+|     genblk1[38].lr_inst        |     0.010 |
+|     genblk1[39].lr_inst        |     0.010 |
+|     genblk1[3].lr_inst         |     0.010 |
+|     genblk1[40].lr_inst        |     0.010 |
+|     genblk1[41].lr_inst        |     0.010 |
+|     genblk1[42].lr_inst        |     0.010 |
+|     genblk1[43].lr_inst        |     0.010 |
+|     genblk1[44].lr_inst        |     0.010 |
+|     genblk1[45].lr_inst        |     0.010 |
+|     genblk1[46].lr_inst        |     0.010 |
+|     genblk1[47].lr_inst        |     0.010 |
+|     genblk1[4].lr_inst         |     0.010 |
+|     genblk1[5].lr_inst         |     0.010 |
+|     genblk1[6].lr_inst         |     0.010 |
+|     genblk1[7].lr_inst         |     0.010 |
+|     genblk1[8].lr_inst         |     0.010 |
+|     genblk1[9].lr_inst         |     0.010 |
+|   array_inst                   |   301.636 |
+|     pe_array[0].pe_inst        |    18.578 |
+|       genblk1[0].mac_tree_inst |     3.752 |
+|       genblk1[1].mac_tree_inst |     3.790 |
+|       genblk1[2].mac_tree_inst |     3.804 |
+|     pe_array[10].pe_inst       |    18.961 |
+|       genblk1[0].mac_tree_inst |     3.566 |
+|       genblk1[1].mac_tree_inst |     3.998 |
+|       genblk1[2].mac_tree_inst |     4.107 |
+|     pe_array[11].pe_inst       |    18.795 |
+|       genblk1[0].mac_tree_inst |     3.887 |
+|       genblk1[1].mac_tree_inst |     3.861 |
+|       genblk1[2].mac_tree_inst |     3.807 |
+|     pe_array[12].pe_inst       |    19.217 |
+|       genblk1[0].mac_tree_inst |     4.048 |
+|       genblk1[1].mac_tree_inst |     4.002 |
+|       genblk1[2].mac_tree_inst |     3.814 |
+|     pe_array[13].pe_inst       |    19.006 |
+|       genblk1[0].mac_tree_inst |     3.968 |
+|       genblk1[1].mac_tree_inst |     4.002 |
+|       genblk1[2].mac_tree_inst |     3.810 |
+|     pe_array[14].pe_inst       |    18.496 |
+|       genblk1[0].mac_tree_inst |     3.868 |
+|       genblk1[1].mac_tree_inst |     3.853 |
+|       genblk1[2].mac_tree_inst |     3.875 |
+|     pe_array[15].pe_inst       |    17.324 |
+|       genblk1[0].mac_tree_inst |     3.794 |
+|       genblk1[1].mac_tree_inst |     3.796 |
+|       genblk1[2].mac_tree_inst |     3.938 |
+|     pe_array[1].pe_inst        |    18.454 |
+|       genblk1[0].mac_tree_inst |     3.588 |
+|       genblk1[1].mac_tree_inst |     3.831 |
+|       genblk1[2].mac_tree_inst |     3.773 |
+|     pe_array[2].pe_inst        |    18.910 |
+|       genblk1[0].mac_tree_inst |     3.609 |
+|       genblk1[1].mac_tree_inst |     3.822 |
+|       genblk1[2].mac_tree_inst |     3.906 |
+|     pe_array[3].pe_inst        |    18.628 |
+|       genblk1[0].mac_tree_inst |     3.621 |
+|       genblk1[1].mac_tree_inst |     3.783 |
+|       genblk1[2].mac_tree_inst |     3.907 |
+|     pe_array[4].pe_inst        |    19.202 |
+|       genblk1[0].mac_tree_inst |     3.815 |
+|       genblk1[1].mac_tree_inst |     3.598 |
+|       genblk1[2].mac_tree_inst |     3.705 |
+|     pe_array[5].pe_inst        |    20.040 |
+|       genblk1[0].mac_tree_inst |     3.841 |
+|       genblk1[1].mac_tree_inst |     3.833 |
+|       genblk1[2].mac_tree_inst |     3.736 |
+|     pe_array[6].pe_inst        |    19.220 |
+|       genblk1[0].mac_tree_inst |     3.763 |
+|       genblk1[1].mac_tree_inst |     3.993 |
+|       genblk1[2].mac_tree_inst |     4.112 |
+|     pe_array[7].pe_inst        |    18.835 |
+|       genblk1[0].mac_tree_inst |     3.820 |
+|       genblk1[1].mac_tree_inst |     3.838 |
+|       genblk1[2].mac_tree_inst |     3.900 |
+|     pe_array[8].pe_inst        |    18.816 |
+|       genblk1[0].mac_tree_inst |     3.779 |
+|       genblk1[1].mac_tree_inst |     4.028 |
+|       genblk1[2].mac_tree_inst |     3.595 |
+|     pe_array[9].pe_inst        |    19.154 |
+|       genblk1[0].mac_tree_inst |     3.623 |
+|       genblk1[1].mac_tree_inst |     3.850 |
+|       genblk1[2].mac_tree_inst |     3.878 |
+|   ffu_inst                     |     0.287 |
+|   fru_inst                     |     1.483 |
++--------------------------------+-----------+
+
+

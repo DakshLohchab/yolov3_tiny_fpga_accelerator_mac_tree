@@ -4,3 +4,4 @@ Time: 315000 | SYSTEM VALID! | PE 0:    0 | PE 1:   32 | PE 2:   48
 Time: 325000 | SYSTEM VALID! | PE 0:   -4 | PE 1:    0 | PE 2:   48
 Time: 335000 | SYSTEM VALID! | PE 0:    0 | PE 1:   -8 | PE 2:    0
 $finish called at time : 420 ns : File "/home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/sim_1/new/yolo_accelerator_top_tb.v" Line 107
+INFO: xsimkernel Simulation Memory Usage: 500344 KB (Peak: 557428 KB), Simulation CPU Usage: 1960 ms

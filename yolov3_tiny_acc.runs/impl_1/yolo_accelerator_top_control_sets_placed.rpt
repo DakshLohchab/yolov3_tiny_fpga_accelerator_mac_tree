@@ -1,0 +1,99 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Jul  8 22:08:00 2026
+| Host         : localhost.localdomain running 64-bit Red Hat Enterprise Linux 10.2 (Coughlan)"
+RELEASE_TYPE=stable
+| Command      : report_control_sets -verbose -file yolo_accelerator_top_control_sets_placed.rpt
+| Design       : yolo_accelerator_top
+| Device       : xczu7ev
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    20 |
+|    Minimum number of control sets                        |    20 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    11 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    20 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     1 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    18 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               0 |            0 |
+| No           | No                    | Yes                    |           20853 |         3753 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |            2440 |          638 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------+-----------------------------------------+------------------+------------------+----------------+--------------+
+| Clock Signal |              Enable Signal              | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------+-----------------------------------------+------------------+------------------+----------------+--------------+
+|  clk         | fru_inst/fill_count[1]_i_1_n_0          | rst_n            |                1 |              2 |         2.00 |
+|  clk         | ffu_inst/load_counter[0]                | rst_n            |                1 |              5 |         5.00 |
+|  clk         | ffu_inst/weight_buffer[3][127]_i_1_n_0  | rst_n            |               34 |            128 |         3.76 |
+|  clk         | ffu_inst/weight_buffer[0]               | rst_n            |               31 |            128 |         4.13 |
+|  clk         | ffu_inst/weight_buffer[9][127]_i_1_n_0  | rst_n            |               35 |            128 |         3.66 |
+|  clk         | ffu_inst/weight_buffer[8][127]_i_1_n_0  | rst_n            |               37 |            128 |         3.46 |
+|  clk         | ffu_inst/weight_buffer[7][127]_i_1_n_0  | rst_n            |               26 |            128 |         4.92 |
+|  clk         | ffu_inst/weight_buffer[6][127]_i_1_n_0  | rst_n            |               31 |            128 |         4.13 |
+|  clk         | ffu_inst/weight_buffer[5][127]_i_1_n_0  | rst_n            |               36 |            128 |         3.56 |
+|  clk         | ffu_inst/weight_buffer[4][127]_i_1_n_0  | rst_n            |               35 |            128 |         3.66 |
+|  clk         | ffu_inst/weight_buffer[2][127]_i_1_n_0  | rst_n            |               33 |            128 |         3.88 |
+|  clk         | ffu_inst/weight_buffer[1][127]_i_1_n_0  | rst_n            |               40 |            128 |         3.20 |
+|  clk         | ffu_inst/weight_buffer[14][127]_i_1_n_0 | rst_n            |               37 |            128 |         3.46 |
+|  clk         | ffu_inst/weight_buffer[12][127]_i_1_n_0 | rst_n            |               31 |            128 |         4.13 |
+|  clk         | ffu_inst/weight_buffer[11][127]_i_1_n_0 | rst_n            |               31 |            128 |         4.13 |
+|  clk         | ffu_inst/weight_buffer[13][127]_i_1_n_0 | rst_n            |               38 |            128 |         3.37 |
+|  clk         | ffu_inst/weight_buffer[10][127]_i_1_n_0 | rst_n            |               37 |            128 |         3.46 |
+|  clk         | ffu_inst/weight_buffer[15][127]_i_1_n_0 | rst_n            |               27 |            129 |         4.78 |
+|  clk         | axi_valid                               | rst_n            |              110 |            384 |         3.49 |
+|  clk         |                                         | rst_n            |             3753 |          20853 |         5.56 |
++--------------+-----------------------------------------+------------------+------------------+----------------+--------------+
+
+

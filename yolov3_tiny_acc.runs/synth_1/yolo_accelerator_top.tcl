@@ -56,13 +56,14 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param synth.incrementalSynthesisCache ./.Xil/Vivado-4623-localhost.localdomain/incrSyn
-set_param checkpoint.writeSynthRtdsInDcp 1
+set_param power.BramSDPPropagationFix 1
+set_param power.enableLutRouteBelPower 1
+set_param power.enableCarry8RouteBelPower 1
+set_param power.enableUnconnectedCarry8PinPower 1
+set_param physdb.placeDBImplUsesPlaceStorage 0
 set_param general.usePosixSpawnForFork 1
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
 OPTRACE "Creating in-memory project" START { }
-create_project -in_memory -part xc7z020clg400-1
+create_project -in_memory -part xczu7ev-ffvc1156-2-e
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
@@ -71,8 +72,7 @@ set_property webtalk.parent_dir /home/dlohchab/projects/Verilog/yolov3_tiny_acc/
 set_property parent.project_path /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
-set_property board_part_repo_paths {/home/dlohchab/.Xilinx/Vivado/2025.2/xhub/board_store/xilinx_board_store} [current_project]
-set_property board_part tul.com.tw:pynq-z2:part0:1.0 [current_project]
+set_property board_part xilinx.com:zcu104:part0:1.1 [current_project]
 set_property ip_output_repo /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
@@ -97,10 +97,12 @@ foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental /home/dlohchab/projects/Verilog/yolov3_tiny_acc/yolov3_tiny_acc.srcs/utils_1/imports/synth_1/yolo_accelerator_top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top yolo_accelerator_top -part xc7z020clg400-1
+synth_design -top yolo_accelerator_top -part xczu7ev-ffvc1156-2-e -mode out_of_context
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
